@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文本清理工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧹 文本清理工具</h1>
+            <p>专业的文本处理和清理工具，支持多种清理功能</p>
+        </header>
+
+        <main>
+            <div class="text-areas">
+                <div class="input-section">
+                    <h2>输入文本</h2>
+                    <textarea id="inputText" placeholder="请在此输入需要清理的文本..."></textarea>
+                    <div class="input-controls">
+                        <button id="clearInput" class="btn btn-secondary">清空</button>
+                        <button id="loadSample" class="btn btn-secondary">示例文本</button>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <h2>清理结果</h2>
+                    <textarea id="outputText" placeholder="清理后的文本将显示在这里..." readonly></textarea>
+                    <div class="output-controls">
+                        <button id="copyOutput" class="btn btn-primary">复制结果</button>
+                        <button id="clearOutput" class="btn btn-secondary">清空</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <h3>基础清理</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="removeExtraSpaces"> 去除多余空格</label>
+                        <label><input type="checkbox" id="removeEmptyLines"> 删除空行</label>
+                        <label><input type="checkbox" id="removeDuplicateLines"> 删除重复行</label>
+                        <label><input type="checkbox" id="trimLines"> 修剪每行空白</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>字符转换</h3>
+                    <div class="radio-group">
+                        <label><input type="radio" name="caseConversion" value="none"> 不转换</label>
+                        <label><input type="radio" name="caseConversion" value="lowercase"> 转为小写</label>
+                        <label><input type="radio" name="caseConversion" value="uppercase"> 转为大写</label>
+                        <label><input type="radio" name="caseConversion" value="titlecase"> 首字母大写</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>高级清理</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="removeHtmlTags"> 去除HTML标签</label>
+                        <label><input type="checkbox" id="removeUrls"> 删除URL链接</label>
+                        <label><input type="checkbox" id="removeEmails"> 删除邮箱地址</label>
+                        <label><input type="checkbox" id="removePunctuation"> 去除标点符号</label>
+                        <label><input type="checkbox" id="removeNumbers"> 删除数字</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>自定义清理</h3>
+                    <div class="custom-controls">
+                        <label for="customRegex">正则表达式：</label>
+                        <input type="text" id="customRegex" placeholder="例如: \d{4}-\d{2}-\d{2}">
+                        <button id="applyCustomRegex" class="btn btn-secondary">应用正则</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="cleanText" class="btn btn-primary large">开始清理</button>
+                    <button id="resetAll" class="btn btn-secondary">重置所有选项</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2024 文本清理工具 | 简洁高效的文本处理解决方案</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
